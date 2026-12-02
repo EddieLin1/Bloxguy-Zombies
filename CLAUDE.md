@@ -18,3 +18,13 @@ Source lives in `src/`, mapped into the place by `default.project.json`:
 - `src/Character/Health.server.lua` -> `StarterCharacterScripts.Health`: empty override that disables Roblox's instant regen (HealthService handles delayed regen).
 - `roblox-skills/` holds the development guides described above.
 - `Bloxguy Zombies (Playable).rbxlx` is the place file.
+
+## Claude worker workflow
+
+- Work one GitHub issue at a time. Treat the issue as the complete brief: goal, scope, files in and out of scope, acceptance criteria, and checks to run.
+- Use one branch per issue, named `claude/task-<issue-number>-<short-slug>`. Never push to `main`, never merge, and never force-push.
+- Stay inside the issue scope. If the work needs files outside the listed scope, or the brief is ambiguous, stop and comment on the issue with the specific blocker instead of guessing.
+- Make the smallest change that satisfies the issue. Follow the existing Luau/Rojo structure and the `roblox-skills` guidance loaded for the task.
+- Run the exact checks listed in the issue and paste the real output in the report. If the issue lists no automated checks, say that plainly, re-read the diff for missing `--!strict`, server-authority issues, unvalidated remote input, cleanup leaks, and hard-coded tunables, and list the manual Roblox Studio checks still needed. Do not claim Studio verification unless it was actually done.
+- Report on the issue with: files changed, branch and PR link, checks run and their output, skills applied, anything uncertain or skipped, and confirmation that nothing outside scope changed.
+- Do not add secrets, delete files or data, or install dependencies unless the issue explicitly allows it.
