@@ -28,3 +28,7 @@ Source lives in `src/`, mapped into the place by `default.project.json`:
 - Run the exact checks listed in the issue and paste the real output in the report. If the issue lists no automated checks, say that plainly, re-read the diff for missing `--!strict`, server-authority issues, unvalidated remote input, cleanup leaks, and hard-coded tunables, and list the manual Roblox Studio checks still needed. Do not claim Studio verification unless it was actually done.
 - Report on the issue with: files changed, branch and PR link, checks run and their output, skills applied, anything uncertain or skipped, and confirmation that nothing outside scope changed.
 - Do not add secrets, delete files or data, or install dependencies unless the issue explicitly allows it.
+
+## Branch workflow override
+
+Use the single shared branch `claude/work` for every issue. Do not create per-issue branches. If `claude/work` does not exist, create it from `main`, then commit the issue changes there. Never push to `main`, never merge, and never force-push.
